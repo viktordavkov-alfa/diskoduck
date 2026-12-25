@@ -128,6 +128,9 @@ function run(){
  if(kind==='duck'){
   let s='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://diskoduck.com/about/"><title>Viktor Davkov</title><style>body{background:#205175;color:#ffefd3;font:18px/1.45 Arial;margin:0}main{margin:auto;max-width:1080px;padding:5vw}h1{font-size:clamp(56px,9vw,126px);letter-spacing:-.07em;line-height:.94;margin:.6em 0 .24em}h2{font-size:clamp(24px,3vw,40px);letter-spacing:-.035em}p{max-width:60ch}a{color:inherit}header{display:flex;align-items:center;justify-content:space-between}header img{width:102px}main .vd-index{width:100%}</style></head><body><main><header><a href="/">← Poor Disko Duck</a><img src="/assets/wordmark.svg" alt="Poor Disko Duck"></header><h1>Viktor Davkov</h1><h2>'+esc(bios.en[0])+'</h2><p>'+esc(bios.en[1])+'</p><p>I drew a duck on roller skates and built a website around his dance. A chalk sketch introduces him before the disco starts.</p><a href="'+origin+'">Viktor’s portfolio ↗</a></main></body></html>'
   save(path.join(publicdir,'about/index.html'),s)
+  const sitemap=path.join(publicdir,'sitemap.xml')
+  const xml=read(sitemap)
+  if(!xml.includes('<loc>https://diskoduck.com/about/</loc>'))save(sitemap,xml.replace('</urlset>','  <url><loc>https://diskoduck.com/about/</loc></url>\n</urlset>'))
   let home=path.join(publicdir,'index.html')
   save(home,read(home).replace(/(<p class="creator-credit">[\s\S]*?<a [^>]*?href=")[^"]+/, '$1/about/'))
  }
