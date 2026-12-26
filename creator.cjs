@@ -41,7 +41,7 @@ const css=`
 `
 function linked(h){try{let hostname=new URL(h).hostname.replace(/^www\./,'');return Object.keys(brands).find(k=>new URL(brands[k].url).hostname.replace(/^www\./,'')===hostname)}catch{return ''}}
 function gallery(lang,skip=new Set()){
- let cells=''
+ let cells=brands.works?'':'<a target="_blank" rel="noopener" href="https://davkov.works/"><img loading="lazy" decoding="async" alt="" style="background-color:#f3eee6" src="https://davkov.works/davkov-works.png"><b dir="auto">DAVKOV.WORKS ↗</b>'+(lang==='en'?'<small>Interactive 3D models, PBR textures and HDR lighting</small>':'')+'</a>'
  for(let [k,b] of Object.entries(brands)){
  if(k===kind||skip.has(k))continue
  cells+='<a target="_blank" rel="noopener" href="'+esc(b.url)+'/"><img loading="lazy" decoding="async" alt="" style="background-color:'+b.color+'" src="'+brandImg(k)+'"><b dir="auto">'+esc(b.title)+' ↗</b>'+(lang==='en'?'<small>'+esc(b.info)+'</small>':'')+'</a>'
